@@ -5,6 +5,13 @@ import { Component, input, Input } from '@angular/core';
   selector: 'app-dashboard-item',
   styleUrl: './dashboard-item.css',
   templateUrl: './dashboard-item.html',
+  /**
+   *host: not helpful in this case because of stype scoped of css, we can use ViewEncapsulation.None also but here use diffrent approach 
+   we will use class in the template instead
+  host: {
+    class: 'dashboard-item',
+  },
+  */
 })
 export class DashboardItem {
 
