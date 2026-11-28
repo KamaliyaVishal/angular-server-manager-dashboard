@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './server-status.css',
   templateUrl: './server-status.html',
 })
-export class ServerStatus {}
+export class ServerStatus {
+  currentStatus = 'online';
+}
