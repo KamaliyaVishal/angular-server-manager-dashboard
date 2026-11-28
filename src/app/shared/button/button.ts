@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-button',
+  selector: 'button[app-button]', // This selector allows the button component to be used as an attribute on a button element
   styleUrl: './button.css',
   templateUrl: './button.html',
 })
