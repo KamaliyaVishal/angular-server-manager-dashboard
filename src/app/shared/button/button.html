@@ -2,5 +2,8 @@
     <ng-content />
 </span>
 <span class="icon">
-    <ng-content select="icon" />
+    <ng-content select="icon">
+        <!-- fallback icon content can be placed here if no icon is provided -->
+        ->
+    </ng-content>
 </span>
