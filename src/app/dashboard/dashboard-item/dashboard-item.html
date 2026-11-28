@@ -4,5 +4,9 @@
             <img [src]="image().src" [alt]="image().alt" />
             <h2>{{ title() }}</h2>
         </header>
+
+        <!-- Content projection for the dashboard item -->
+        <ng-content />
+
     </article>
 </div>
