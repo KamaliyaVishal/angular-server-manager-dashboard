@@ -1,4 +1,4 @@
-const dummyTrafficData = [
+export const dummyTrafficData = [
     {
       id: 'd1',
       value: 433,

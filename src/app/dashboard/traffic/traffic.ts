@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { dummyTrafficData } from './dummyTrafficData';
 
 @Component({
   imports: [],
