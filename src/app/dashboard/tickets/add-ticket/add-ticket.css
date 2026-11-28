@@ -250,7 +250,7 @@ button:hover .icon {
   color: #38343c;
 }
 
-#new-ticket {
+#add-ticket {
   width: 15rem;
 }
 
@@ -260,7 +260,7 @@ button:hover .icon {
   }
 }
 
-#new-ticket label {
+#add-ticket label {
   display: block;
   font-size: 0.8rem;
   font-weight: bold;
@@ -268,8 +268,8 @@ button:hover .icon {
   color: #4f4b53;
 }
 
-#new-ticket input,
-#new-ticket textarea {
+#add-ticket input,
+#add-ticket textarea {
   width: 100%;
   padding: 0.5rem;
   border: 1px solid #ccc;
