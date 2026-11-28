@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './control.css',
   templateUrl: './control.html',
 })
-export class Control {}
+export class Control {
+  label = input.required<string>();
+}
