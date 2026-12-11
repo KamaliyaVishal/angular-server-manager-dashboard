@@ -1,4 +1,4 @@
-import { Component, input, ViewEncapsulation } from '@angular/core';
+import { Component, HostBinding, HostListener, input, ViewEncapsulation } from '@angular/core';
 
 @Component({
   imports: [],
@@ -10,8 +10,23 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
   // Adds the 'control' class to the host element(i.e. app-control) of this component
   host: {
     class: 'control',
+    '(click)': 'onClick()',
   },
 })
 export class Control {
+
+  // 2nd way: Exit to support the backward compatibility with the previous version of Angular, we can use @HostBinding to bind the class property to the host element.
+  // @HostBinding('class') controlClass = 'control';
+
+  // 3rd way:  In this case we can use @HostListener to listen to the click event on the host element and call the onClick() method when the event is triggered.
+  // @HostListener('click')
+  // onClick_listner() {
+  //   throw new Error('Method not implemented.');
+  // }
+
   label = input.required<string>();
+
+  onClick() {
+    throw new Error('Method not implemented.');
+  }
 }
