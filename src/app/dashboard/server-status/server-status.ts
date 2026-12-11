@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -14,7 +14,15 @@ export class ServerStatus implements OnInit {
   // Alternate approach to manage cleanup using DestroyRef, support after Angular 16.1
   private destroyRef = inject(DestroyRef);
 
-  constructor() { }
+  constructor() {
+    // signal default behavior not subscribe to the changes in component
+    console.log("constructor: Current status:", this.currentStatus());
+
+    // so we need to use effect to subscribe to the changes
+    effect(() => {
+      console.log('effect: Current status changed to:', this.currentStatus());
+    });
+  }
 
   ngOnInit(): void {
     const intervalId = setInterval(() => {
