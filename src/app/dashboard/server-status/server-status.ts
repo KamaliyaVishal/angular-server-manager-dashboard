@@ -1,4 +1,4 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,7 +6,7 @@ import { Component, OnDestroy, signal } from '@angular/core';
   styleUrl: './server-status.css',
   templateUrl: './server-status.html',
 })
-export class ServerStatus implements OnDestroy {
+export class ServerStatus implements OnInit, OnDestroy {
   currentStatus = signal<'online' | 'offline' | 'unknown'>('offline');
   private intervalId?: ReturnType<typeof setInterval>;
 
