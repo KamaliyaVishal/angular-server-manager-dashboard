@@ -11,7 +11,7 @@ import { Control } from '../../../shared/control/control';
 })
 export class AddTicket {
 
-  submitTicket(titleInput: HTMLInputElement) {
-    console.log('Ticket submitted!', titleInput.value);
+  submitTicket(title: string, textArea: string) {
+    console.log('Ticket submitted!', title, textArea);
   }
 }
