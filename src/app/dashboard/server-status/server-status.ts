@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,14 +6,18 @@ import { Component, OnDestroy, OnInit, signal } from '@angular/core';
   styleUrl: './server-status.css',
   templateUrl: './server-status.html',
 })
-export class ServerStatus implements OnInit, OnDestroy {
+export class ServerStatus implements OnInit {
   currentStatus = signal<'online' | 'offline' | 'unknown'>('offline');
-  private intervalId?: ReturnType<typeof setInterval>;
+  //used to store the interval ID for cleanup in ngOnDestroy
+  // private intervalId?: ReturnType<typeof setInterval>;
 
-  constructor() {}
+  // Alternate approach to manage cleanup using DestroyRef, support after Angular 16.1
+  private destroyRef = inject(DestroyRef);
+
+  constructor() { }
 
   ngOnInit(): void {
-    this.intervalId = setInterval(() => {
+    const intervalId = setInterval(() => {
       const randomValue = Math.random(); // Generate a random value between 0 and 1
       if (randomValue < 0.5) {
         this.currentStatus.set('online');
@@ -23,9 +27,15 @@ export class ServerStatus implements OnInit, OnDestroy {
         this.currentStatus.set('unknown');
       }
     }, 3000);
+
+
+    this.destroyRef.onDestroy(() => {
+      clearInterval(intervalId);
+    });
+
   }
 
-  ngOnDestroy(): void {
-    clearInterval(this.intervalId);
-  }
+  // ngOnDestroy(): void {
+  //   clearInterval(this.intervalId);
+  // }
 }
