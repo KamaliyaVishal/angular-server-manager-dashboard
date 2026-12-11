@@ -1,4 +1,4 @@
-import { Component, contentChild, ContentChild, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation } from '@angular/core';
+import { afterEveryRender, afterNextRender, Component, contentChild, ContentChild, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation } from '@angular/core';
 
 @Component({
   imports: [],
@@ -36,13 +36,24 @@ export class Control {
   // 2nd way: Use contentChild.required to get a reference to the input element projected into this component, this is the recommended way to get a reference to the input element projected into this component
   private inputElement = contentChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input');
 
+  constructor() {
+    afterNextRender(() => {
+      // Anywahere the changes occured in Angular app(not only in this component) after the next render of the component, this callback will be called
+      console.log('Input element:', this.inputElement());
+    });
+
+    afterEveryRender(() => {
+      // Anywahere the changes occured in Angular app(not only in this component) after every render of the component, this callback will be called
+      console.log('Input element after every render:', this.inputElement());
+    });
+  }
 
   onClick() {
     // console.log('Control clicked');
-    
+
     // Toggle the 'clicked' class on the host element when clicked
     const element = this.eRef.nativeElement as HTMLElement;
-    element.classList.toggle('clicked');  
+    element.classList.toggle('clicked');
     // console.log('Current classes:', element.className);
 
     // when @ContentChild decorator used
