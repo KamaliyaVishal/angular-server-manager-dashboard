@@ -1,4 +1,4 @@
-import { Component, HostBinding, HostListener, input, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation } from '@angular/core';
 
 @Component({
   imports: [],
@@ -26,7 +26,15 @@ export class Control {
 
   label = input.required<string>();
 
+  // Inject the ElementRef to access the host element of this component
+  private eRef = inject(ElementRef);
+
   onClick() {
-    throw new Error('Method not implemented.');
+    console.log('Control clicked');
+    
+    // Toggle the 'clicked' class on the host element when clicked
+    const element = this.eRef.nativeElement as HTMLElement;
+    element.classList.toggle('clicked');  
+    console.log('Current classes:', element.className);
   }
 }
