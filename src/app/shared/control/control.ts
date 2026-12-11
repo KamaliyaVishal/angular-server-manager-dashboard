@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation } from '@angular/core';
+import { Component, contentChild, ContentChild, ElementRef, HostBinding, HostListener, inject, input, ViewEncapsulation } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,6 +7,7 @@ import { Component, ElementRef, HostBinding, HostListener, inject, input, ViewEn
   templateUrl: './control.html',
   // Allows styles in this component's CSS to apply globally
   encapsulation: ViewEncapsulation.None,
+  //1st way: 
   // Adds the 'control' class to the host element(i.e. app-control) of this component
   host: {
     class: 'control',
@@ -29,6 +30,13 @@ export class Control {
   // Inject the ElementRef to access the host element of this component
   private eRef = inject(ElementRef);
 
+  // 1st way: Use @ContentChild to get a reference to the input element projected into this component
+  //@ContentChild('input') private inputElement?: ElementRef<HTMLInputElement | HTMLTextAreaElement>;
+
+  // 2nd way: Use contentChild.required to get a reference to the input element projected into this component, this is the recommended way to get a reference to the input element projected into this component
+  private inputElement = contentChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input');
+
+
   onClick() {
     // console.log('Control clicked');
     
@@ -36,5 +44,11 @@ export class Control {
     const element = this.eRef.nativeElement as HTMLElement;
     element.classList.toggle('clicked');  
     // console.log('Current classes:', element.className);
+
+    // when @ContentChild decorator used
+    //console.log('Input element:', this.inputElement);
+
+    // when contentChild function used
+    console.log('Input element:', this.inputElement());
   }
 }
