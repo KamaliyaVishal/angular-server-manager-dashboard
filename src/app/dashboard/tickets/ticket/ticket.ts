@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './ticket.css',
   templateUrl: './ticket.html',
 })
-export class Ticket {}
+export class Ticket {
+
+  tickets: Ticket[] = [];
+
+}
