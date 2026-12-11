@@ -37,15 +37,15 @@ export class Control {
   private inputElement = contentChild.required<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('input');
 
   constructor() {
-    afterNextRender(() => {
-      // Anywahere the changes occured in Angular app(not only in this component) after the next render of the component, this callback will be called
-      console.log('Input element:', this.inputElement());
-    });
+    // afterNextRender(() => {
+    //   // Anywahere the changes occured in Angular app(not only in this component) after the next render of the component, this callback will be called
+    //   console.log('Input element:', this.inputElement());
+    // });
 
-    afterEveryRender(() => {
-      // Anywahere the changes occured in Angular app(not only in this component) after every render of the component, this callback will be called
-      console.log('Input element after every render:', this.inputElement());
-    });
+    // afterEveryRender(() => {
+    //   // Anywahere the changes occured in Angular app(not only in this component) after every render of the component, this callback will be called
+    //   console.log('Input element after every render:', this.inputElement());
+    // });
   }
 
   onClick() {
