@@ -1,12 +1,12 @@
-<form>
-    <!-- <p>
+<form (ngSubmit)="submitTicket()">
+        <!-- <p>
             <label>Title</label>
             <input name="title" id="title" />
         </p> -->
     <app-control label="Title">
         <input name="title" id="title" />
     </app-control>
-    <!-- <p>
+        <!-- <p>
             <label>Request</label>
             <textarea name="request" id="request" rows="3"></textarea>
         </p> -->
@@ -18,7 +18,7 @@
             Submit
             <span ngProjectAs="icon">⌲</span>
         </button>
-        <!-- <button>
+            <!-- <button>
                 <span>
                     Submit
                 </span>
