@@ -30,11 +30,11 @@ export class Control {
   private eRef = inject(ElementRef);
 
   onClick() {
-    console.log('Control clicked');
+    // console.log('Control clicked');
     
     // Toggle the 'clicked' class on the host element when clicked
     const element = this.eRef.nativeElement as HTMLElement;
     element.classList.toggle('clicked');  
-    console.log('Current classes:', element.className);
+    // console.log('Current classes:', element.className);
   }
 }
