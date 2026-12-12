@@ -1,21 +1,21 @@
 import { Component } from '@angular/core';
 import { AddTicket } from './add-ticket/add-ticket';
-import { Ticket } from './ticket.model';
-import { DatePipe } from '@angular/common';
+import { Ticket as ticketModel} from './ticket.model';
+import { Ticket } from './ticket/ticket';
 
 @Component({
-  imports: [AddTicket, DatePipe],
+  imports: [AddTicket, Ticket],
   selector: 'app-tickets',
   styleUrl: './tickets.css',
   templateUrl: './tickets.html',
 })
 export class Tickets {
 
-  tickets: Ticket[] = [];
+  tickets: ticketModel[] = [];
 
-  onTicketSubmitted($event: Ticket) {
+  onTicketSubmitted($event: ticketModel) {
 
-    const newTicket: Ticket = {
+    const newTicket: ticketModel = {
       id: this.tickets.length + 1,
       title: $event.title,
       description: $event.description,
