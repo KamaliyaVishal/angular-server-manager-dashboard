@@ -3,7 +3,7 @@ import { AddTicket } from '../add-ticket/add-ticket';
 import { Ticket as TicketModel } from '../ticket.model';
 
 @Component({
-  imports: [AddTicket],
+  imports: [],
   selector: 'app-ticket',
   styleUrl: './ticket.css',
   templateUrl: './ticket.html',
