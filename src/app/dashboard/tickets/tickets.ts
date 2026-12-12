@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { AddTicket } from './add-ticket/add-ticket';
-import { Ticket as ticketModel} from './ticket.model';
+import { Ticket as ticketModel } from './ticket.model';
 import { Ticket } from './ticket/ticket';
 
 @Component({
@@ -13,15 +13,15 @@ export class Tickets {
 
   tickets: ticketModel[] = [];
 
-  onTicketSubmitted($event: ticketModel) {
+  onTicketSubmitted(ticket: Pick<ticketModel, 'title' | 'description' | 'status' | 'createdAt' | 'updatedAt'>) {
 
     const newTicket: ticketModel = {
       id: this.tickets.length + 1,
-      title: $event.title,
-      description: $event.description,
-      status: 'open',
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      title: ticket.title,
+      description: ticket.description,
+      status: ticket.status,
+      createdAt: ticket.createdAt,
+      updatedAt: ticket.updatedAt,
     };
 
     this.tickets.push(newTicket);

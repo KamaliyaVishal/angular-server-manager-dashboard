@@ -19,7 +19,7 @@ export class AddTicket implements OnInit, AfterViewInit {
   //private form = viewChild.required<ElementRef<HTMLFormElement>>('form');
 
   // @Output() ticketSubmitted = new EventEmitter<Ticket>();
-  ticketSubmitted = output<Ticket>();
+  ticketSubmitted = output<Pick<Ticket, 'title' | 'description' | 'status' | 'createdAt' | 'updatedAt'>>();
 
   ngOnInit() {
     console.log('ngOnInit!', this.form?.nativeElement);
@@ -29,8 +29,16 @@ export class AddTicket implements OnInit, AfterViewInit {
     console.log('ngAfterViewInit!', this.form?.nativeElement);
   }
 
-  submitTicket(ticket: Ticket) {
-    this.ticketSubmitted.emit(ticket);
-    this.form?.nativeElement.reset();
+  submitTicket(form: HTMLFormElement) {
+    const formData = new FormData(form);
+
+    this.ticketSubmitted.emit({
+      title: formData.get('title')?.toString() ?? '',
+      description: formData.get('request')?.toString() ?? '',
+      status: formData.get('status')?.toString() as 'open' | 'in-progress' | 'closed' ?? 'open',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+    form.reset();
   }
 }
