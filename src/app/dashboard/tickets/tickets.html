@@ -7,6 +7,8 @@
             <span>{{ ticket.status }}</span>
             <span>{{ ticket.createdAt | date:'short' }}</span>
         </li>
+        } @empty {
+            <p>No tickets available.</p>
         }
     </ul>
 </div>
