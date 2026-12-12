@@ -1,8 +1,8 @@
 <article>
     <h3>
         <div [class]="{
-        'ticket-open': true,
-        'ticket-closed': false
+        'ticket-open': ticketData().status === 'open',
+        'ticket-closed': ticketData().status === 'closed'
       }"></div>
         <button (click)="onToggleDetails()">
             <span class="text">{{ ticketData().title }}</span>
@@ -26,11 +26,10 @@
 
     @if (detailsVisible()) {
         <p>{{ ticketData().description }}</p>
-        <p>{{ ticketData().status }}</p>
-        <p>{{ ticketData().createdAt | date }}</p>
-        <p>{{ ticketData().updatedAt | date }}</p>
+        <p>{{ ticketData().createdAt | date:'medium' }}</p>
+        <p>{{ ticketData().updatedAt | date:'medium' }}</p>
     @if (ticketData().status === 'open') {
-        <p><button>Mark as completed</button></p>
+        <p><button (click)="onMarkedAsCompleted()">Mark as completed</button></p>
     } }
 
 

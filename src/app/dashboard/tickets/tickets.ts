@@ -26,4 +26,13 @@ export class Tickets {
 
     this.tickets.push(newTicket);
   }
+
+  onMarkedAsCompleted(ticketId: number) {
+    const ticket = this.tickets.find(t => t.id === ticketId);
+    if (ticket) {
+      ticket.status = 'closed';
+      ticket.updatedAt = new Date();
+    }
+  }
+
 }
